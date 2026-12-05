@@ -352,7 +352,7 @@ End with one line of edit tips: where the music hits, where the slow-mo goes, th
     tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);document.getElementById(x.getAttribute('aria-controls')).classList.toggle('on',on);});
   });});
   var btn=document.getElementById('copyBtn'),ta=document.getElementById('src'),hint=document.getElementById('hint');
-  function done(){btn.textContent='✓ انسخ! هلّق الصقه بالذكاء الاصطناعي';btn.classList.add('ok');setTimeout(function(){btn.textContent='انسخ';btn.classList.remove('ok');},3500);}
+  function done(){btn.textContent='✓ انتسخ! هلّق الصقه بالذكاء الاصطناعي';btn.classList.add('ok');setTimeout(function(){btn.textContent='انسخ';btn.classList.remove('ok');},3500);}
   function legacy(){
     ta.removeAttribute('readonly');
     ta.focus();ta.select();
