@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hosam1986776-prog.github.io/sitemap.xml

@@ -1,0 +1,6 @@
+# Hosam AI Lab
+> AI cinematic content and free tools for creators.
+
+## Pages
+- [Seedance 2.5 camera director file](https://hosam1986776-prog.github.io/seedance/): free prompt/skill that teaches any AI to plan pro camera angles, movement and FX for AI video or phone shoots.
+- [Seedance_2.5.txt](https://hosam1986776-prog.github.io/seedance/Seedance_2.5.txt)
