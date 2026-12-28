@@ -1,0 +1,7 @@
+# Hosam AI Lab
+
+> Personal site of Hosam, an ICU nurse and ALS paramedic of 15 years making the film Haidara, the Pulse Lab medical channel, and AI agents for health.
+
+## Pages
+- [Arabic](https://hosam1986776-prog.github.io/hosam/): Haidara, Pulse Lab, agents, story, lab, channels
+- [English](https://hosam1986776-prog.github.io/hosam/en/): the same content in English
