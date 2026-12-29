@@ -5,3 +5,4 @@
 ## Pages
 - [Arabic](https://hosam1986776-prog.github.io/hosam/): Haidara, Pulse Lab, agents, story, lab, channels
 - [English](https://hosam1986776-prog.github.io/hosam/en/): the same content in English
+- [AI video course, Arabic](https://hosam1986776-prog.github.io/hosam/course/): beginner course with live Zoom sessions, early sign-up form
