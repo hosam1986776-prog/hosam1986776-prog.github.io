@@ -1,8 +1,20 @@
 # Hosam AI Lab
 
-> Personal site of Hosam, an ICU nurse and ALS paramedic of 15 years making the film Haidara, the Pulse Lab medical channel, and AI agents for health.
+> Personal site of Hosam, an ICU nurse and ALS paramedic of 15 years making the film Haidara, the Pulse Lab medical channel, and AI agents for health. He also teaches cinematic AI video in Arabic.
 
 ## Pages
 - [Arabic](https://hosam1986776-prog.github.io/hosam/): Haidara, Pulse Lab, agents, story, lab, channels
 - [English](https://hosam1986776-prog.github.io/hosam/en/): the same content in English
-- [AI video course, Arabic](https://hosam1986776-prog.github.io/hosam/course/): beginner course with live Zoom sessions, early sign-up form
+- [Haidara, the film](https://hosam1986776-prog.github.io/hosam/en/haidara/): story, stills and how it is made
+- [Cinematic AI video course, Arabic](https://hosam1986776-prog.github.io/hosam/course/): beginner course with live Zoom sessions, early sign-up form
+
+## Episodes with written summary and sources
+- [لماذا يصاب حتى الرياضيون بجلطة القلب؟](https://hosam1986776-prog.github.io/hosam/episodes/athletes-heart-attack/): ممرض عناية مركّزة يشرح بالأبعاد الثلاثية كيف تحدث جلطة القلب، ولماذا قد تصيب عدّاء ماراثون، وما العلامات التي تستدعي الإسعاف فورًا، مع المصادر.
+- [ماذا يفعل الإيبوبروفين بجسمك فعلًا؟](https://hosam1986776-prog.github.io/hosam/episodes/ibuprofen/): نتابع حبة إيبوبروفين داخل الجسم: كيف توقف الألم والحرارة، وماذا قد تفعل بالمعدة والكلى والقلب، وقواعد بسيطة لاستخدامها بأمان، مع المصادر الطبية.
+- [عاش 382 يومًا بلا طعام. ماذا حدث داخل جسمه؟](https://hosam1986776-prog.github.io/hosam/episodes/382-days-fast/): قصة أنغس باربيري الحقيقية: صام 382 يومًا تحت إشراف طبي بين 1965 و1966. كيف عاش دماغه، ولماذا كانت أول لقمة أخطر من الجوع؟ شرح مبسّط مع المصادر.
+- [سيجارة وقهوة وفيب: من يصل إلى دماغك أولًا؟](https://hosam1986776-prog.github.io/hosam/episodes/cigarette-coffee-vape/): سباق داخل الجسم بين النيكوتين والكافيين: من يصل إلى الدماغ خلال ثوانٍ، ومن يترك الضرر الأكبر، ومن يبقى معك حتى الليل؟ شرح مبسّط مع المصادر الطبية.
+- [Why even fit people have heart attacks](https://hosam1986776-prog.github.io/hosam/en/episodes/athletes-heart-attack/): An ICU nurse shows in 3D how a heart attack starts, why a marathon runner can have one, and which warning signs mean you should call an ambulance now.
+- [Why nearly half of heart attacks go unnoticed](https://hosam1986776-prog.github.io/hosam/en/episodes/silent-heart-attack/): In one large US study, more than four in ten heart attacks were silent. An ICU nurse explains why the alarm stays quiet and how a scar reveals it later.
+- [Your statin pain is real. Don’t quit on your own](https://hosam1986776-prog.github.io/hosam/en/episodes/statin-pain/): An ICU nurse goes through the trials on statin side effects, the surprising SAMSON study, and five questions to take to your doctor before you stop.
+- [What ibuprofen really does to your body](https://hosam1986776-prog.github.io/hosam/en/episodes/ibuprofen/): Follow one ibuprofen pill through the body in 3D: how it stops pain and fever, what it can do to the stomach, kidneys and heart, and how to take it safely.
+- [What happens inside when a heart stops, and what your hands can do](https://hosam1986776-prog.github.io/hosam/en/episodes/hands-only-cpr/): A short film inside a stopped heart: cardiac arrest or heart attack, why gasping is not breathing, how hands-only CPR buys time and what an AED really does.

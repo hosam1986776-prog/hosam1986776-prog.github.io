@@ -104,7 +104,7 @@
     e.preventDefault();
     dlg.classList.toggle('v', 'v' in a.dataset);
     const f = document.createElement('iframe');
-    f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1&rel=0`;
+    f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1&rel=0${a.dataset.s ? '&start=' + a.dataset.s : ''}`;
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = a.dataset.t;
     f.referrerPolicy = 'strict-origin-when-cross-origin';
     dlg.querySelector('iframe')?.remove(); dlg.prepend(f);
