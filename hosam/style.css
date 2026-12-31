@@ -39,10 +39,20 @@ section{padding-block:var(--gap) 0}
 .btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:3px;background:var(--cta);color:var(--ctaf);font-weight:700;min-height:54px;padding:.3rem 1.8rem;text-decoration:none;touch-action:manipulation}
 .btn:hover{background:color-mix(in srgb,var(--cta) 84%,#fff)}
 .btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 2px currentColor}
+.btn.ghost:hover{background:var(--fg);color:var(--bg)}
 .go{margin-block-start:1.8rem}
 
 /* bar */
 .bar{position:sticky;top:0;z-index:20}
+/* film pages: the picture runs to the top edge, under a clear header */
+.js .over .bar{position:fixed;inset-inline:0;background:linear-gradient(#102635e6,#10263500);transition:background-color .2s}
+.js .over .bar.solid{background-color:var(--storm)}
+.js .over .hero{height:min(100svh,960px)}
+.cut{overflow:hidden;clip-path:inset(12% 0)}
+.cut>*{transform:scale(1.06)}
+.cut.in{clip-path:inset(0);transition:clip-path .9s cubic-bezier(.2,.8,.2,1)}
+.cut.in>*{transform:none;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 .bar .wrap{display:flex;align-items:center;gap:clamp(.8rem,2vw,1.8rem);min-height:4.2rem}
 .brand{display:flex;align-items:center;gap:.65rem;text-decoration:none;font-weight:700;margin-inline-end:auto;min-height:48px;direction:ltr;white-space:nowrap}
 html[dir=rtl] .brand{margin-right:0;margin-left:auto}
@@ -84,12 +94,19 @@ html[lang=en] .hero h1{font-size:clamp(2.8rem,1.2rem + 5.6vw,6.4rem);line-height
 .halves img{width:9rem;aspect-ratio:1;object-fit:cover}
 .halves h3{font:400 2.4rem/1.45 var(--display)}
 .halves a:hover h3{color:var(--acc)}
-.me{display:grid;grid-template-columns:8.5rem 1fr;gap:1.4rem;align-items:end;margin-block-start:2.4rem}
-.me img{aspect-ratio:4/5;object-fit:cover}
+.teacher{display:grid;grid-template-columns:5fr 7fr;gap:clamp(1.8rem,6vw,6rem);align-items:end;margin-block-start:var(--gap)}
+.teacher .ph{max-width:460px;overflow:hidden}
+.teacher img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.teacher h2.d{font-size:clamp(3rem,1.6rem + 5vw,6rem)}
+.teacher .lead{max-width:48ch}
+.teacher .acts{margin-block-start:1rem;color:var(--acc)}
+#record{padding-block:2.5rem;border-block-end:1px solid var(--line)}
+.close{--bg:var(--clot);margin-block-start:var(--gap);padding-block:clamp(4rem,8vw,7rem)}
+main:has(>.close:last-child)+footer{margin-block-start:0}
 
 /* home: Haidara */
 .wide{margin-block-start:var(--gap);padding:0 0 var(--gap)}
-.wide>img{width:100%;height:min(76vh,52vw);object-fit:cover;object-position:50% 30%}
+.wide .pic img{width:100%;height:min(76vh,52vw);object-fit:cover;object-position:50% 30%}
 .wide .cap2{position:relative;display:grid;grid-template-columns:5fr 7fr;gap:clamp(1rem,6vw,6rem);margin-block-start:clamp(-5rem,-7vw,-2.4rem)}
 .cap2 .txt p+p{margin-block-start:.8rem}
 .wide h2{font:400 clamp(5rem,2rem + 13vw,13rem)/.95 var(--display)}
@@ -102,12 +119,14 @@ html[lang=en] .wide h2{font-size:clamp(4rem,2rem + 8vw,9rem)}
 .band{--c:var(--storm);position:relative;display:grid;grid-template-columns:5fr 7fr;min-height:clamp(170px,17vw,240px);background:var(--c);color:#fff;text-decoration:none;overflow:hidden}
 .band img{position:absolute;inset-block:0;inset-inline-end:0;width:58.34%;height:100%;object-fit:cover}
 .band .in{display:flex;flex-direction:column;justify-content:center;padding-block:1.4rem;padding-inline:calc((100vw - min(1280px,100vw - 2*clamp(1.25rem,4vw,3.5rem)))/2) 1.4rem;line-height:1.6}
-.band .name{font-size:clamp(2.1rem,1.4rem + 2.6vw,3.6rem)}
+.band .name{font-size:clamp(2.1rem,1.4rem + 2.6vw,3.6rem);line-height:1.45;margin-block-end:.35rem}
+html[lang=en] .band .name{line-height:1.15}
 .band .in span{color:var(--pelt)}
+.bands+.wrap .lead{margin-block-start:1.8rem}
 .band:hover .name{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
 .facts{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem clamp(1.5rem,4vw,3.5rem)}
 .facts b{display:block;font:400 clamp(2.4rem,1.6rem + 2.4vw,4rem)/1.2 var(--display);color:var(--acc)}
-.facts a{display:inline-flex;align-items:center;min-height:48px}
+.facts a{display:flex;width:fit-content;align-items:center;min-height:48px}
 .social{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:0 1.8rem;margin-block:1.2rem 1.6rem}
 .social a{display:flex;align-items:center;min-height:48px}
 
@@ -185,12 +204,12 @@ html[dir=rtl] .src a{text-align:right}
 .note{margin-block-start:2.6rem;padding:1.2rem 1.4rem;background:var(--fur)}
 
 /* sign-up */
-.signup{display:grid;grid-template-columns:1.05fr minmax(20rem,.95fr);gap:clamp(2rem,6vw,5.5rem);align-items:start;padding-block-start:clamp(2rem,5vw,4.5rem)}
-.signup .say{position:sticky;top:6rem}
-.signup h1{font-size:clamp(2.3rem,1.5rem + 3.4vw,4.4rem);line-height:1.3}
-.signup .strip2{display:grid;grid-template-columns:36fr 64fr;margin-block-start:2rem;height:clamp(9rem,18vw,15rem)}
-.strip2 img{width:100%;height:100%;object-fit:cover;object-position:46% 40%}
-.card{background:var(--fur);padding:clamp(1.3rem,3vw,2.2rem);display:grid;gap:1.1rem;position:relative}
+.signup{display:grid;grid-template-columns:1.05fr minmax(20rem,.95fr);grid-template-rows:auto 1fr;column-gap:clamp(2rem,6vw,5.5rem);align-items:start;padding-block-start:clamp(1.2rem,4vw,3.5rem)}
+.signup .card{grid-column:2;grid-row:1/3}
+.signup .more{grid-column:1;grid-row:2;margin-block-start:1.2rem}
+.signup .more .small{margin-block-start:1rem}
+.signup h1{font-size:clamp(2.1rem,1.4rem + 3.4vw,4.4rem);line-height:1.3}
+.card{background:var(--fur);padding:clamp(1rem,2.4vw,2rem);display:grid;gap:.8rem;position:relative}
 .card[hidden]{display:none}
 .card h2{font-size:1.6rem}
 .card label{display:grid;gap:.35rem;font-weight:700}
@@ -234,7 +253,7 @@ dialog div{display:flex;justify-content:space-between;align-items:center;gap:1re
 dialog :is(button,a){min-height:48px;background:none;border:0;display:flex;align-items:center;text-decoration:underline}
 
 /* two-part course + interest form */
-.err{color:var(--blood);font-weight:500;font-size:.98rem;margin-block-start:-.8rem}
+.err{color:var(--blood);font-weight:500;font-size:.98rem;margin-block-start:-.5rem}
 .card [data-bad]{border-color:var(--blood)}
 .card fieldset{border:0;padding:0;min-width:0;display:grid;gap:.5rem}
 .card legend{font-weight:700;padding:0;margin-block-end:.35rem}
@@ -243,7 +262,18 @@ dialog :is(button,a){min-height:48px;background:none;border:0;display:flex;align
 .card label.pick:has(:checked){border-color:var(--blood);box-shadow:inset 0 0 0 1px var(--blood)}
 .card label.pick:has(:focus-visible){outline:3px solid var(--blood);outline-offset:2px}
 .card fieldset[data-bad] .pick{border-color:var(--blood)}
-.pick b{margin-inline-end:.7rem}
+.seg{display:grid;grid-template-columns:1.15fr 1.15fr .8fr;gap:4px}
+.card .seg label.pick{position:relative;grid-template-columns:1fr;place-items:center;text-align:center;padding:.3rem .4rem;min-height:50px;font-weight:500;line-height:1.35}
+.card .seg label.pick:has(:checked){background:var(--storm);border-color:var(--storm);box-shadow:none;color:#fff}
+.card .seg input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.opt summary{min-height:48px;display:flex;align-items:center;cursor:pointer;text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}
+.opt label{margin-block-end:.8rem}
+.lesson{margin-block-start:var(--gap);padding-block:clamp(3.5rem,7vw,6rem)}
+.tries{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,4vw,3.5rem);max-width:900px;margin-block-start:2.4rem}
+.tries video{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%}
+.tries h3{margin-block-start:1rem}
+.tries p{color:var(--fg2)}
+.tries blockquote{margin:1rem 0 0;padding-block-start:1rem;border-block-start:1px solid var(--line);font-weight:500}
 .card :is(input[type=radio],input[type=checkbox]){width:1.4rem;min-height:0;height:1.4rem;padding:0;accent-color:var(--blood)}
 .card label[hidden],.err[hidden]{display:none}
 .card .hp{position:absolute;inset-inline-start:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -264,23 +294,24 @@ dialog :is(button,a){min-height:48px;background:none;border:0;display:flex;align
   .bar nav{display:none}
   .bar .wrap{gap:.8rem}.bar .btn{padding-inline:.8rem;font-size:1rem}.brand{gap:.5rem}
   .hero .lion>*{object-position:57% 40%}
-  .hero{grid-template-columns:44fr 56fr;grid-template-rows:50svh auto;height:auto;min-height:0}
-  .hero::after{inset:0 0 auto;height:50svh;background:linear-gradient(to top,#102635 0,#10263500 26%)}
+  .hero{grid-template-columns:44fr 56fr;grid-template-rows:54svh auto;height:auto;min-height:0}
+  .js .over .hero{height:auto}
+  .hero::after{inset:0 0 auto;height:54svh;background:linear-gradient(to top,#102635 0,#10263500 26%)}
   .hero .say{position:relative;inset:auto;grid-column:1/-1;margin-block-start:-1.6rem;padding-block-end:2rem}
   .hero .row{display:block}
   .acts{margin-block-start:1.2rem}
   .shot .pic{height:118vw;max-height:78svh;min-height:0}
   .shot .txt{padding-inline:1.25rem}
-  .shot,.two,.wide .cap2,.parts,.signup,.read,.steps>li,.stills,.facts,.agents,.duo{grid-template-columns:1fr}
+  .shot,.two,.wide .cap2,.parts,.signup,.tries,.read,.steps>li,.stills,.facts,.agents,.duo{grid-template-columns:1fr}
   .halves a{grid-template-columns:6rem 1fr;gap:1rem}.halves img{width:6rem}.halves h3{font-size:2rem}
-  .me{grid-template-columns:7rem 1fr}
-  .wide>img{height:64vw}
+  .teacher{grid-template-columns:1fr}.teacher .ph{max-width:none}.teacher img{max-height:70svh}
+  .wide .pic img{height:64vw}
   .wide .txt{padding-block-start:0}
   .band{grid-template-columns:1fr 38vw;min-height:38vw}.band img{width:38vw}
   .band .in{padding-inline:1.25rem .9rem;font-size:.98rem}
   .duo{height:auto}.duo .film{aspect-ratio:16/10}
   .agents{gap:3rem}
-  .signup .say{position:static}
+  .signup{grid-template-rows:none;row-gap:1rem}.signup :is(.card,.more){grid-column:1;grid-row:auto}.tries{gap:2.6rem}
   .by{grid-template-columns:7.5rem 1fr;align-items:start}
   .feature :is(video,img){height:70svh}
 }

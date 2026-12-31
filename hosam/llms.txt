@@ -6,6 +6,7 @@
 - [Arabic](https://hosam1986776-prog.github.io/hosam/): course, Haidara, four channels
 - [English](https://hosam1986776-prog.github.io/hosam/en/): the same content in English
 - [Haidara, the film](https://hosam1986776-prog.github.io/hosam/en/haidara/): story, stills and how it is made
+- [Course interest list, English](https://hosam1986776-prog.github.io/hosam/en/course/): the course is taught in Arabic
 - [Course interest list, Arabic](https://hosam1986776-prog.github.io/hosam/course/): two parts, media AI tools and non-media AI tools. In preparation: no date, price or payment yet
 - [AI agents for health](https://hosam1986776-prog.github.io/hosam/en/agents/): three working prototypes
 

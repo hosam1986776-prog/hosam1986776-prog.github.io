@@ -87,6 +87,16 @@
   sw?.addEventListener('click', () => { still = !still; try { localStorage.setItem('still', still ? '1' : '0'); } catch {} apply(); });
   apply();
 
+  /* Header turns solid once the page moves off the film */
+  const bar = document.querySelector('.over .bar');
+  if (bar) { const f = () => bar.classList.toggle('solid', scrollY > 80); addEventListener('scroll', f, { passive: true }); f(); }
+
+  /* One cut-in for three pictures, once. Without this script, or with motion off, they are simply there. */
+  if (!still) {
+    const cut = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); cut.unobserve(e.target); } }), { threshold: .25 });
+    document.querySelectorAll('.shot .pic,.wide .pic,.teacher .ph').forEach(n => { if (n.getBoundingClientRect().top > innerHeight) { n.classList.add('cut'); cut.observe(n); } });
+  }
+
   /* YouTube loads only after a click */
   const dlg = document.querySelector('dialog');
   document.addEventListener('click', e => {
@@ -119,13 +129,13 @@
     form.addEventListener('submit', e => {
       if (sent) { e.preventDefault(); return; }
       const bad = checks.filter(([k, f]) => !mark(k, f()));
-      if (bad.length) { e.preventDefault(); const f = $('f-' + bad[0][0]); (f.matches('input') ? f : f.querySelector('input')).focus(); return; }
+      if (bad.length) { e.preventDefault(); if (bad.some(([k]) => k === 'tel')) $('opt').open = true; const f = $('f-' + bad[0][0]); (f.matches('input') ? f : f.querySelector('input')).focus(); return; }
       if ($('hp').value || Date.now() - born < 2000) { e.preventDefault(); show(); return; }
       $('f-name').value = $('f-name').value.trim(); $('f-mail').value = $('f-mail').value.trim(); $('f-tel').value = tel();
       const wa = $('wa').querySelector('input');                       // no tick, no number
       if (!$('f-tel').value) wa.checked = false; else if (!wa.checked) $('f-tel').value = '';
-      sent = true; b.disabled = true; b.textContent = 'جارٍ الإرسال';
-      timer = setTimeout(() => { sent = false; b.disabled = false; b.textContent = label; $('fmsg').textContent = 'لم نتأكد من وصول تسجيلك. تأكد من الإنترنت وحاول مرة ثانية، أو سجّل من نموذج Google في آخر الصفحة.'; }, 15000);
+      sent = true; b.disabled = true; b.textContent = M.sending;
+      timer = setTimeout(() => { sent = false; b.disabled = false; b.textContent = label; $('fmsg').textContent = M.unsure; }, 15000);
     });
     gf.addEventListener('load', () => { if (!sent) return; clearTimeout(timer); show(); });
     const priv = () => { if (location.hash === '#privacy') $('privacy').open = true; };
