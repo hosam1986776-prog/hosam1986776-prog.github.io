@@ -1,12 +1,13 @@
 # Hosam AI Lab
 
-> Personal site of Hosam, an ICU nurse and ALS paramedic of 15 years making the film Haidara, the Pulse Lab medical channel, and AI agents for health. He also teaches cinematic AI video in Arabic.
+> Personal site of Hosam, an ICU nurse and ALS paramedic of 15 years making the film Haidara with AI. He runs four YouTube channels and is preparing a practical AI course in Arabic.
 
 ## Pages
-- [Arabic](https://hosam1986776-prog.github.io/hosam/): Haidara, Pulse Lab, agents, story, channels
+- [Arabic](https://hosam1986776-prog.github.io/hosam/): course, Haidara, four channels
 - [English](https://hosam1986776-prog.github.io/hosam/en/): the same content in English
 - [Haidara, the film](https://hosam1986776-prog.github.io/hosam/en/haidara/): story, stills and how it is made
-- [Free live session, Arabic](https://hosam1986776-prog.github.io/hosam/course/): from idea to a short ad with free AI tools, on Zoom, sign-up by email
+- [Course interest list, Arabic](https://hosam1986776-prog.github.io/hosam/course/): two parts, media AI tools and non-media AI tools. In preparation: no date, price or payment yet
+- [AI agents for health](https://hosam1986776-prog.github.io/hosam/en/agents/): three working prototypes
 
 ## Episodes with written summary and sources
 - [لماذا يصاب حتى الرياضيون بجلطة القلب؟](https://hosam1986776-prog.github.io/hosam/episodes/athletes-heart-attack/): ممرض عناية مركّزة يشرح بالأبعاد الثلاثية كيف تحدث جلطة القلب، ولماذا قد تصيب عدّاء ماراثون، وما العلامات التي تستدعي الإسعاف فورًا، مع المصادر.

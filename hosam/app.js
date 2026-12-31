@@ -64,28 +64,19 @@
     new ResizeObserver(() => chans.forEach(size)).observe(mon);
   }
 
-  /* Tap your pulse */
-  const tap = document.getElementById('tap'), out = document.getElementById('pulse');
-  let taps = [];
-  tap?.addEventListener('pointerdown', e => { e.preventDefault(); tap.focus({ preventScroll: true }); hit(); });
-  tap?.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) { e.preventDefault(); hit(); } });
-  tap?.addEventListener('click', e => { if (e.detail === 0) hit(); });
-  function hit() {
-    const now = performance.now();
-    if (taps.length && now - taps[taps.length - 1] > 2500) taps = [];
-    taps.push(now); if (taps.length > 9) taps.shift();
-    phase = Math.floor(phase) + .31;           // the R wave lands on the tap
-    if (taps.length < 5) { out.textContent = M.more.replace('{n}', 5 - taps.length); return; }
-    const d = taps.slice(1).map((t, i) => t - taps[i]).sort((a, b) => a - b), mid = d[d.length >> 1], v = Math.round(60000 / mid);
-    if (v < 35 || v > 200) { out.textContent = M.odd; return; }
-    bpm = v; out.innerHTML = M.done.replace('{v}', `<strong><bdi>${v}</bdi></strong>`);
-    if (still) chans.forEach(size);
-  }
-
   /* Motion switch and looping clips */
   const vids = [...document.querySelectorAll('video')], vis = new Set();
   const io = new IntersectionObserver(es => es.forEach(e => { e.isIntersecting ? vis.add(e.target) : vis.delete(e.target); sync(e.target); }), { threshold: .2 });
-  const sync = v => (!still && vis.has(v)) ? v.play().catch(() => {}) : v.pause();
+  const lite = navigator.connection?.saveData, small = matchMedia('(max-width:860px)').matches;
+  const sync = v => {
+    if (still || !vis.has(v)) { v.pause(); return; }
+    if (v.dataset.d && !v.src) {               // hero clips: posters first, video only after the page has loaded
+      if (lite || document.readyState !== 'complete') return;
+      v.src = small ? v.dataset.m : v.dataset.d;
+    }
+    if (!v.ended) v.play().catch(() => {});    // the lion roars once and stays
+  };
+  addEventListener('load', () => setTimeout(() => vids.forEach(sync)));
   vids.forEach(v => io.observe(v));
   const sw = document.getElementById('still');
   function apply() {
@@ -112,16 +103,33 @@
   });
   dlg?.addEventListener('close', () => dlg.querySelector('iframe')?.remove());
   dlg?.addEventListener('click', e => { if (e.target === dlg || e.target.closest('button')) dlg.close(); });
-  /* Sign-up: posts to Google Forms inside a hidden frame. The frame's load is the only sign Google gives us. */
+  /* Sign-up: posts to Google Forms inside a hidden frame. Google gives no readable answer, so the page says "sent", never "received". */
   const form = document.getElementById('join'), done = document.getElementById('done'), gf = document.querySelector('iframe[name=gf]');
   if (form?.tagName === 'FORM' && gf) {
-    const b = form.querySelector('button'), label = b.textContent; let sent = false, timer;
+    const $ = id => document.getElementById(id), b = form.querySelector('button[type=submit]'), label = b.textContent, born = Date.now();
+    let sent = false, timer;
+    const latin = v => v.replace(/[\u0660-\u0669]/g, d => d.charCodeAt(0) - 0x660).replace(/[\u06f0-\u06f9]/g, d => d.charCodeAt(0) - 0x6f0);
+    const tel = () => latin($('f-tel').value).replace(/[\s().\-]/g, '');
+    const show = () => { form.hidden = true; done.hidden = false; done.focus(); };
+    $('f-tel').addEventListener('input', () => { $('wa').hidden = !$('f-tel').value.trim(); });
+    const checks = [['name', () => $('f-name').value.trim().length > 1], ['mail', () => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('f-mail').value.trim())],
+      ['part', () => !!form.querySelector('#f-part input:checked')], ['tel', () => !tel() || /^(\+|00)\d{8,15}$/.test(tel())], ['ok', () => $('f-ok').checked]];
+    const mark = (k, good) => { $('e-' + k).hidden = good; $('f-' + k).toggleAttribute('data-bad', !good); if (k !== 'part') $('f-' + k).setAttribute('aria-invalid', String(!good)); return good; };
+    form.addEventListener('input', () => checks.forEach(([k, f]) => { if (!$('e-' + k).hidden) mark(k, f()); }));
     form.addEventListener('submit', e => {
       if (sent) { e.preventDefault(); return; }
+      const bad = checks.filter(([k, f]) => !mark(k, f()));
+      if (bad.length) { e.preventDefault(); const f = $('f-' + bad[0][0]); (f.matches('input') ? f : f.querySelector('input')).focus(); return; }
+      if ($('hp').value || Date.now() - born < 2000) { e.preventDefault(); show(); return; }
+      $('f-name').value = $('f-name').value.trim(); $('f-mail').value = $('f-mail').value.trim(); $('f-tel').value = tel();
+      const wa = $('wa').querySelector('input');                       // no tick, no number
+      if (!$('f-tel').value) wa.checked = false; else if (!wa.checked) $('f-tel').value = '';
       sent = true; b.disabled = true; b.textContent = 'جارٍ الإرسال';
-      timer = setTimeout(() => { sent = false; b.disabled = false; b.textContent = label; form.querySelector('.small').textContent = 'لم يصل الرد. تأكد من الإنترنت وحاول مرة ثانية.'; }, 15000);
+      timer = setTimeout(() => { sent = false; b.disabled = false; b.textContent = label; $('fmsg').textContent = 'لم نتأكد من وصول تسجيلك. تأكد من الإنترنت وحاول مرة ثانية، أو سجّل من نموذج Google في آخر الصفحة.'; }, 15000);
     });
-    gf.addEventListener('load', () => { if (!sent) return; clearTimeout(timer); form.hidden = true; done.hidden = false; done.focus(); });
+    gf.addEventListener('load', () => { if (!sent) return; clearTimeout(timer); show(); });
+    const priv = () => { if (location.hash === '#privacy') $('privacy').open = true; };
+    addEventListener('hashchange', priv); priv();
   }
 
   /* Copy buttons */
