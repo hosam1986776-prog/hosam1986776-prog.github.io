@@ -112,4 +112,24 @@
   });
   dlg?.addEventListener('close', () => dlg.querySelector('iframe')?.remove());
   dlg?.addEventListener('click', e => { if (e.target === dlg || e.target.closest('button')) dlg.close(); });
+  /* Sign-up: posts to Google Forms inside a hidden frame. The frame's load is the only sign Google gives us. */
+  const form = document.getElementById('join'), done = document.getElementById('done'), gf = document.querySelector('iframe[name=gf]');
+  if (form?.tagName === 'FORM' && gf) {
+    const b = form.querySelector('button'), label = b.textContent; let sent = false, timer;
+    form.addEventListener('submit', e => {
+      if (sent) { e.preventDefault(); return; }
+      sent = true; b.disabled = true; b.textContent = 'جارٍ الإرسال';
+      timer = setTimeout(() => { sent = false; b.disabled = false; b.textContent = label; form.querySelector('.small').textContent = 'لم يصل الرد. تأكد من الإنترنت وحاول مرة ثانية.'; }, 15000);
+    });
+    gf.addEventListener('load', () => { if (!sent) return; clearTimeout(timer); form.hidden = true; done.hidden = false; done.focus(); });
+  }
+
+  /* Copy buttons */
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('.copy'); if (!b) return;
+    const pre = b.closest('.prompt').querySelector('pre');
+    try { await navigator.clipboard.writeText(pre.textContent); b.textContent = 'نُسخ'; }
+    catch { getSelection().selectAllChildren(pre); b.textContent = 'حُدّد النص'; }
+    setTimeout(() => { b.textContent = 'انسخ'; }, 1800);
+  });
 })();
