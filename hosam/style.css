@@ -71,13 +71,14 @@ html[dir=rtl] .brand{margin-right:0;margin-left:auto}
 .hero .lion>*{object-position:45% 40%}
 .hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to top,#102635 6%,#102635d9 28%,#10263500 62%)}
 .hero .say{position:absolute;inset:auto 0 0;z-index:2;padding-block-end:clamp(1.6rem,3vw,2.8rem)}
-.hero h1{font:400 clamp(3.1rem,1.2rem + 7.4vw,8.2rem)/1.08 var(--display)}
-html[lang=en] .hero h1{font-size:clamp(2.8rem,1.2rem + 5.6vw,6.4rem);line-height:1}
+.hero h1{font:700 clamp(2.15rem,1.1rem + 4.2vw,5rem)/1.3 var(--text);max-width:19ch}
+html[lang=en] .hero h1{line-height:1.1}
+.line{font:400 clamp(1.6rem,1.2rem + 1.4vw,2.4rem)/1.4 var(--display);color:var(--acc)!important}
 .hero .row{display:flex;gap:1.2rem 4rem;align-items:end;justify-content:space-between;margin-block-start:1rem}
 .hero .row p{max-width:48ch;color:var(--pelt)}
 .acts{display:flex;gap:.6rem 1.6rem;align-items:center;flex:none;flex-wrap:wrap}
 .acts a:not(.btn),#still{display:inline-flex;align-items:center;min-height:48px}
-#still{background:none;border:0;padding:0;color:var(--pelt);text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}
+#still{background:none;border:0;padding:0;color:var(--fg2);text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}
 
 /* home: the shell stopped with one finger */
 .shot{padding:0;display:grid;grid-template-columns:1fr 1fr;align-items:center;border-block-start:4px solid var(--pelt)}
@@ -291,11 +292,17 @@ dialog :is(button,a){min-height:48px;background:none;border:0;display:flex;align
 .part li p{color:var(--fg2)}
 .part .out{margin-block-start:1.2rem;padding-block-start:1.2rem;border-block-start:2px solid var(--fg);font-weight:700}
 .priv p{padding-block-end:.7rem}
+.priv h2[id]:first-child{margin-block-start:2.4rem}
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.6rem,6vw,5.5rem);margin-block-start:1.6rem}
+.fit ul{padding-inline-start:1.2rem;margin-block-start:.6rem}.fit li{padding-block:.35rem}.fit li::marker{color:var(--acc)}
+.links{margin-block:0 1rem;font-weight:700}
 .priv a{color:var(--acc)}
 
 @media(max-width:1000px){.tl{grid-template-columns:1fr 1fr}}
 @media(max-width:860px){
-  .bar nav{display:none}
+  .bar .wrap{flex-wrap:wrap}
+  .bar nav{order:9;flex:1 0 100%;justify-content:space-between;gap:.4rem;border-block-start:1px solid var(--line)}
+  .bar{position:static}.js .over .bar{background:linear-gradient(#102635f2 45%,#102635b3 80%,#10263500)}.js .over .bar.solid{background:var(--storm)}.over .bar.solid nav{display:none}
   .bar .wrap{gap:.8rem}.bar .btn{padding-inline:.8rem;font-size:1rem}.brand{gap:.5rem}
   .hero .lion>*{object-position:57% 40%}
   .hero{grid-template-columns:44fr 56fr;grid-template-rows:54svh auto;height:auto;min-height:0}
@@ -306,7 +313,7 @@ dialog :is(button,a){min-height:48px;background:none;border:0;display:flex;align
   .acts{margin-block-start:1.2rem}
   .shot .pic{height:118vw;max-height:78svh;min-height:0}
   .shot .txt{padding-inline:1.25rem}
-  .shot,.two,.wide .cap2,.parts,.signup,.tries,.read,.steps>li,.stills,.facts,.agents,.duo{grid-template-columns:1fr}
+  .shot,.two,.wide .cap2,.parts,.signup,.tries,.fit,.read,.steps>li,.stills,.facts,.agents,.duo{grid-template-columns:1fr}
   .halves a{grid-template-columns:6rem 1fr;gap:1rem}.halves img{width:6rem}.halves h3{font-size:2rem}
   .teacher{grid-template-columns:1fr}.teacher .ph{max-width:none}.teacher img{max-height:70svh}
   .wide .pic img{height:64vw}
@@ -319,6 +326,7 @@ dialog :is(button,a){min-height:48px;background:none;border:0;display:flex;align
   .by{grid-template-columns:7.5rem 1fr;align-items:start}
   .feature :is(video,img){height:70svh}
 }
+@media(max-width:380px){.bar .wrap{gap:.55rem}.bar .btn{padding-inline:.6rem;font-size:.95rem}.brand{font-size:.98rem;gap:.4rem}.lang{font-size:.95rem}}
 @media(max-width:520px){.tl{grid-template-columns:1fr}.ch{grid-template-columns:1fr 13.5rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 

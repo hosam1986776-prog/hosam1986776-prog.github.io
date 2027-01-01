@@ -9,6 +9,7 @@
 - [Course interest list, English](https://hosam1986776-prog.github.io/hosam/en/course/): the course is taught in Arabic
 - [Course interest list, Arabic](https://hosam1986776-prog.github.io/hosam/course/): two parts, media AI tools and non-media AI tools. In preparation: no date, price or payment yet
 - [AI agents for health](https://hosam1986776-prog.github.io/hosam/en/agents/): three working prototypes
+- [Policies](https://hosam1986776-prog.github.io/hosam/en/policies/): privacy, AI use, health, recording and learner work
 
 ## Episodes with written summary and sources
 - [لماذا يصاب حتى الرياضيون بجلطة القلب؟](https://hosam1986776-prog.github.io/hosam/episodes/athletes-heart-attack/): ممرض عناية مركّزة يشرح بالأبعاد الثلاثية كيف تحدث جلطة القلب، ولماذا قد تصيب عدّاء ماراثون، وما العلامات التي تستدعي الإسعاف فورًا، مع المصادر.

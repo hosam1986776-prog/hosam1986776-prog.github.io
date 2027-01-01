@@ -113,11 +113,13 @@
   });
   dlg?.addEventListener('close', () => dlg.querySelector('iframe')?.remove());
   dlg?.addEventListener('click', e => { if (e.target === dlg || e.target.closest('button')) dlg.close(); });
-  /* Sign-up: posts to Google Forms inside a hidden frame. Google gives no readable answer, so the page says "sent", never "received". */
-  const form = document.getElementById('join'), done = document.getElementById('done'), gf = document.querySelector('iframe[name=gf]');
-  if (form?.tagName === 'FORM' && gf) {
+  /* Sign-up: posts to Google Forms. The answer is not readable, so the page says "sent", never "received"; a network failure is caught and reported.
+     Without this script the form opens Google's own confirmation page. */
+  const form = document.getElementById('join'), done = document.getElementById('done');
+  if (form?.tagName === 'FORM' && done) {
     const $ = id => document.getElementById(id), b = form.querySelector('button[type=submit]'), label = b.textContent, born = Date.now();
-    let sent = false, timer;
+    let sent = false;
+    const unsure = () => { sent = false; b.disabled = false; b.textContent = label; $('fmsg').textContent = M.unsure; };
     const latin = v => v.replace(/[\u0660-\u0669]/g, d => d.charCodeAt(0) - 0x660).replace(/[\u06f0-\u06f9]/g, d => d.charCodeAt(0) - 0x6f0);
     const tel = () => latin($('f-tel').value).replace(/[\s().\-]/g, '');
     const show = () => { form.hidden = true; done.hidden = false; done.focus(); };
@@ -126,18 +128,21 @@
       ['part', () => !!form.querySelector('#f-part input:checked')], ['tel', () => !tel() || /^(\+|00)\d{8,15}$/.test(tel())], ['ok', () => $('f-ok').checked]];
     const mark = (k, good) => { $('e-' + k).hidden = good; $('f-' + k).toggleAttribute('data-bad', !good); if (k !== 'part') $('f-' + k).setAttribute('aria-invalid', String(!good)); return good; };
     form.addEventListener('input', () => checks.forEach(([k, f]) => { if (!$('e-' + k).hidden) mark(k, f()); }));
-    form.addEventListener('submit', e => {
-      if (sent) { e.preventDefault(); return; }
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (sent) return;
       const bad = checks.filter(([k, f]) => !mark(k, f()));
-      if (bad.length) { e.preventDefault(); if (bad.some(([k]) => k === 'tel')) $('opt').open = true; const f = $('f-' + bad[0][0]); (f.matches('input') ? f : f.querySelector('input')).focus(); return; }
-      if ($('hp').value || Date.now() - born < 2000) { e.preventDefault(); show(); return; }
+      if (bad.length) { if (bad.some(([k]) => k === 'tel')) $('opt').open = true; const f = $('f-' + bad[0][0]); (f.matches('input') ? f : f.querySelector('input')).focus(); return; }
+      if ($('hp').value || Date.now() - born < 2000) { unsure(); return; }
       $('f-name').value = $('f-name').value.trim(); $('f-mail').value = $('f-mail').value.trim(); $('f-tel').value = tel();
       const wa = $('wa').querySelector('input');                       // no tick, no number
       if (!$('f-tel').value) wa.checked = false; else if (!wa.checked) $('f-tel').value = '';
       sent = true; b.disabled = true; b.textContent = M.sending;
-      timer = setTimeout(() => { sent = false; b.disabled = false; b.textContent = label; $('fmsg').textContent = M.unsure; }, 15000);
+      const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 20000);
+      try { await fetch(form.action, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(form)), signal: stop.signal }); show(); }
+      catch { unsure(); }
+      clearTimeout(timer);
     });
-    gf.addEventListener('load', () => { if (!sent) return; clearTimeout(timer); show(); });
     const priv = () => { if (location.hash === '#privacy') $('privacy').open = true; };
     addEventListener('hashchange', priv); priv();
   }
