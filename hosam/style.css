@@ -149,6 +149,10 @@ html[lang=en] .band .name{line-height:1.15}
 .agents{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.4rem,3vw,2.6rem);margin-block-start:2.6rem}
 .agents li{display:flex;flex-direction:column;justify-content:space-between;gap:1.6rem}
 .agents h2{font:400 2.1rem/1.25 var(--display);margin-block-end:.4rem}
+.agents .self{margin-block-start:.9rem}.agents .self strong{display:block;font-weight:600}
+.tested{margin-block-start:clamp(4rem,8vw,6.5rem);max-width:60rem}.tested h2{font:400 clamp(1.9rem,4vw,2.8rem)/1.25 var(--display);margin-block-end:.8rem}
+.tested ul{list-style:none;padding:0;margin-block:2rem}.tested li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:.4rem 2rem;padding-block:1.2rem;border-block-start:1px solid currentColor;border-color:color-mix(in srgb,currentColor 22%,transparent)}
+.tested q{font:400 1.35rem/1.45 var(--display);quotes:none}@media(max-width:700px){.tested li{grid-template-columns:1fr}}
 .agents img{width:100%;height:clamp(20rem,34vw,30rem);object-fit:cover;object-position:top}
 .join{display:flex;justify-content:space-between;align-items:center;gap:2rem 4rem;flex-wrap:wrap}
 .join>div{flex:1 1 24rem}
